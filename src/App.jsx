@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUp, ChevronRight, Layout, RefreshCw, Wrench, CheckCircle, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUp, ChevronRight, Layout, RefreshCw, Wrench, CheckCircle, Menu, X, ExternalLink, Lock } from 'lucide-react';
 import clsx from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import Lenis from 'lenis';
@@ -320,10 +320,14 @@ const Hero = () => {
           ref={bgImgRef}
           src="/mountain.peak.avif"
           alt="Mountain peak"
-          className="relative -top-[10%] w-full h-[120%] object-cover opacity-25 grayscale sepia-[0.3] origin-center"
+          className="relative -top-[10%] w-full h-[120%] object-cover opacity-35 grayscale sepia-[0.5] origin-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/20"></div>
-        <div className="absolute bottom-0 left-0 right-0 h-[40%] bg-gradient-to-t from-background to-transparent"></div>
+        {/* Vignette — darkens edges, creates depth */}
+        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, rgba(13,13,18,0.85) 100%)' }}></div>
+        {/* Bottom fade — clean section transition */}
+        <div className="absolute bottom-0 left-0 right-0 h-[55%] bg-gradient-to-t from-background to-transparent"></div>
+        {/* Top fade — prevents hard navbar edge */}
+        <div className="absolute top-0 left-0 right-0 h-[25%] bg-gradient-to-b from-background/60 to-transparent"></div>
       </div>
 
       <div className="hero-content relative z-10 flex flex-col items-start gap-6 max-w-4xl w-full">
@@ -404,9 +408,9 @@ const StatsBanner = () => {
   const sectionRef = useRef(null);
 
   const stats = [
-    { value: "< 2s", label: "Load Time", desc: "Speed that keeps visitors engaged" },
-    { value: "Mobile-First", label: "Design Approach", desc: "Every pixel optimized for phones first" },
-    { value: "24hr", label: "Response Time", desc: "We get back to you within a day" },
+    { value: "< 2s",  label: "Load Time",     desc: "Speed that keeps visitors engaged" },
+    { value: "100%",  label: "Mobile-First",  desc: "Every pixel optimized for phones first" },
+    { value: "24hr",  label: "Response Time", desc: "We get back to you within a day" },
   ];
 
   useEffect(() => {
@@ -420,13 +424,20 @@ const StatsBanner = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="max-w-7xl mx-auto w-full py-16 md:py-24 px-8 md:px-16 bg-dark/20 border-y border-white/5">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+    <section ref={sectionRef} className="w-full py-20 md:py-28 px-8 md:px-16 border-y border-white/5 overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/5">
         {stats.map((stat, i) => (
-          <div key={i} className="stat-item text-center md:text-left">
-            <div className="font-heading font-bold text-3xl md:text-4xl text-accent mb-2">{stat.value}</div>
-            <div className="font-data text-foreground text-sm font-semibold uppercase tracking-widest mb-2">{stat.label}</div>
-            <p className="font-data text-foreground/50 text-sm">{stat.desc}</p>
+          <div key={i} className="stat-item group px-0 md:px-12 first:pl-0 last:pr-0 py-10 md:py-0 flex flex-col justify-between gap-3">
+            <div
+              className="font-heading font-bold leading-none tracking-tighter text-foreground/10 group-hover:text-foreground/20 transition-colors duration-700"
+              style={{ fontSize: 'clamp(5rem, 12vw, 9rem)' }}
+            >
+              {stat.value}
+            </div>
+            <div>
+              <div className="font-heading font-bold text-xl md:text-2xl text-accent mb-1">{stat.label}</div>
+              <p className="font-data text-foreground/40 text-xs leading-relaxed max-w-[18ch]">{stat.desc}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -465,10 +476,10 @@ const ServiceCard = ({ svc }) => {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="service-card-enter tilt-card group bg-dark/40 border border-white/5 hover:border-accent/30 rounded-[2rem] p-6 md:p-10 transition-colors duration-500"
+      className="service-card-enter tilt-card group bg-dark/40 hover:bg-gradient-to-br hover:from-dark/60 hover:to-dark/20 border border-white/5 hover:border-accent/30 rounded-[2rem] p-6 md:p-10 transition-colors duration-500"
     >
       <div className="tilt-content">
-        <div className="w-14 h-14 rounded-full bg-background border border-white/10 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(201,168,76,0.15)] transition-all duration-500">
+        <div className="w-14 h-14 rounded-full bg-background border border-white/10 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:shadow-[0_0_28px_rgba(201,168,76,0.25)] transition-all duration-500">
           {svc.icon}
         </div>
         <div className="relative mb-4">
@@ -592,7 +603,7 @@ const ProcessCard = ({ step }) => {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="process-card-enter tilt-card group bg-dark/40 border border-white/5 hover:border-accent/30 rounded-[2rem] p-6 md:p-10 transition-colors duration-500"
+      className="process-card-enter tilt-card group bg-dark/40 hover:bg-gradient-to-br hover:from-dark/60 hover:to-dark/20 border border-white/5 hover:border-accent/30 rounded-[2rem] p-6 md:p-10 transition-colors duration-500"
     >
       <div className="tilt-content">
         <div ref={numRef} className="font-data text-accent text-5xl opacity-40 group-hover:opacity-60 mb-6 font-bold tracking-tighter transition-opacity duration-500">00</div>
@@ -654,9 +665,107 @@ const Process = () => {
 };
 
 // 5. PORTFOLIO / WORK
+const projects = [
+  {
+    url: 'cell-clinic-mock-up.vercel.app',
+    href: 'https://cell-clinic-mock-up.vercel.app/',
+    name: 'Cell Clinic',
+    hero: '/cell-clinic-hero.png',
+    thumb: '/cell-clinic-services.png',
+    thumbAlt: 'Cell Clinic services section',
+    industry: 'Phone Repair',
+    tags: ['Web Design', 'Conversion Optimized'],
+    thumbRotate: 'rotate-[2deg]',
+  },
+  {
+    url: 'rizos-barber-studio.vercel.app',
+    href: 'https://rizos-barber-studio.vercel.app/',
+    name: "Rizo's Barber Studio",
+    hero: '/rizos-hero.png',
+    thumb: '/rizos-gallery.png',
+    thumbAlt: "Rizo's gallery section",
+    industry: 'Barbershop',
+    tags: ['Web Design', 'Booking Integration'],
+    thumbRotate: 'rotate-[-2deg]',
+  },
+];
+
+const PortfolioCard = ({ project, index }) => {
+  const cardRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(cardRef.current, {
+        scrollTrigger: { trigger: cardRef.current, start: 'top 85%' },
+        y: 60, opacity: 0, duration: 0.9, ease: 'power3.out',
+        delay: index * 0.15,
+      });
+    });
+    return () => ctx.revert();
+  }, [index]);
+
+  return (
+    <div ref={cardRef}>
+      {/* Browser mockup */}
+      <div className="relative">
+        <div className="rounded-2xl overflow-hidden border border-white/[0.08] shadow-[0_40px_80px_rgba(0,0,0,0.6),_0_0_0_1px_rgba(255,255,255,0.04)]">
+          <div className="bg-[#18181f] px-4 py-1.5 flex items-center gap-3 border-b border-white/5">
+            <div className="flex gap-1 flex-shrink-0">
+              <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></div>
+            </div>
+            <div className="flex-1 flex justify-center">
+              <div className="bg-[#0D0D12] rounded px-3 py-0.5 flex items-center gap-1.5 w-full max-w-xs">
+                <Lock size={8} className="text-foreground/30 flex-shrink-0" />
+                <span className="font-data text-foreground/35 text-[10px] truncate">{project.url}</span>
+              </div>
+            </div>
+            <div className="w-12 flex-shrink-0"></div>
+          </div>
+          <div className="w-full overflow-hidden" style={{ maxHeight: '480px' }}>
+            <img src={project.hero} alt={`${project.name} website`} className="w-full block object-cover object-top" />
+          </div>
+        </div>
+
+        {/* Floating thumb */}
+        <div className={`hidden md:block absolute -bottom-10 -right-10 w-56 rounded-xl overflow-hidden border border-accent/20 shadow-[0_20px_50px_rgba(0,0,0,0.7)] ${project.thumbRotate}`} style={{ zIndex: 10 }}>
+          <div className="bg-[#18181f] px-2 py-1 flex items-center gap-1 border-b border-white/5">
+            <div className="w-1.5 h-1.5 rounded-full bg-[#FF5F56]"></div>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#FFBD2E]"></div>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#27C93F]"></div>
+          </div>
+          <img src={project.thumb} alt={project.thumbAlt} className="w-full block" />
+        </div>
+      </div>
+
+      {/* Project info row */}
+      <div className="mt-16 md:mt-20 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <div className="font-heading font-bold text-2xl text-foreground mb-3">{project.name}</div>
+          <div className="flex gap-2 flex-wrap">
+            <span className="font-data text-xs text-accent/80 border border-accent/20 bg-accent/5 px-3 py-1 rounded-full">{project.industry}</span>
+            {project.tags.map(tag => (
+              <span key={tag} className="font-data text-xs text-foreground/50 border border-white/10 px-3 py-1 rounded-full">{tag}</span>
+            ))}
+          </div>
+        </div>
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="magnetic-btn inline-flex items-center gap-3 border border-white/10 hover:border-accent/40 px-7 py-3.5 rounded-full font-heading font-semibold text-sm text-foreground/80 hover:text-foreground transition-colors duration-300 group cursor-pointer flex-shrink-0"
+        >
+          <span className="relative z-10">View Live Site</span>
+          <ExternalLink size={15} className="relative z-10 group-hover:translate-x-0.5 transition-transform" />
+        </a>
+      </div>
+    </div>
+  );
+};
+
 const Portfolio = () => {
   const sectionRef = useRef(null);
-  const iframeRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -664,24 +773,8 @@ const Portfolio = () => {
         scrollTrigger: { trigger: sectionRef.current, start: 'top 75%' },
         y: 40, opacity: 0, duration: 0.8, ease: 'power3.out'
       });
-      gsap.from('.portfolio-demo-enter', {
-        scrollTrigger: { trigger: '.portfolio-demo-enter', start: 'top 85%' },
-        y: 60, opacity: 0, duration: 0.9, ease: 'power3.out'
-      });
     }, sectionRef);
     return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    const demoContainer = sectionRef.current?.querySelector('.portfolio-demo-enter');
-    if (!demoContainer) return;
-
-    const handleWheel = (e) => {
-      e.stopPropagation();
-    };
-
-    demoContainer.addEventListener('wheel', handleWheel, { passive: false });
-    return () => demoContainer.removeEventListener('wheel', handleWheel);
   }, []);
 
   return (
@@ -698,23 +791,10 @@ const Portfolio = () => {
         </p>
       </div>
 
-      <div className="portfolio-demo-enter max-w-6xl mx-auto">
-        <div className="rounded-[2rem] border border-white/5 overflow-hidden shadow-2xl" style={{ pointerEvents: 'auto', contain: 'layout style paint' }}>
-          <iframe
-            ref={iframeRef}
-            src="https://cell-clinic-mock-up.vercel.app/"
-            title="Cell Clinic — Phone Repair Website"
-            className="w-full bg-background"
-            style={{ height: '700px', display: 'block', border: 'none', pointerEvents: 'auto', contain: 'layout style paint' }}
-            allowFullScreen
-            onWheel={(e) => {
-              e.preventDefault();
-            }}
-          />
-        </div>
-        <p className="font-data text-foreground/50 text-sm text-center mt-8">
-          Explore the live Cell Clinic website. Built for conversion, designed for mobile.
-        </p>
+      <div className="flex flex-col gap-32 md:gap-40">
+        {projects.map((project, i) => (
+          <PortfolioCard key={project.name} project={project} index={i} />
+        ))}
       </div>
     </section>
   );
@@ -859,7 +939,7 @@ const Pricing = () => {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <div className="font-data text-foreground/50 text-sm">Monthly maintenance available from</div>
-            <div className="font-heading font-bold text-2xl text-accent mt-1">$50/month</div>
+            <div className="font-heading font-bold text-2xl text-accent mt-1">$100/month</div>
           </div>
           <button
             onClick={() => document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' })}
@@ -923,7 +1003,7 @@ const FAQ = () => {
     },
     {
       question: "Do you handle hosting?",
-      answer: "Yes. We can set up and manage your hosting so you don't have to think about it. It's included as part of our monthly maintenance plans starting at $50/month.",
+      answer: "Yes. We can set up and manage your hosting so you don't have to think about it. It's included as part of our monthly maintenance plans starting at $100/month.",
     },
     {
       question: "What if I already have a website?",
@@ -931,7 +1011,7 @@ const FAQ = () => {
     },
     {
       question: "What happens after my site launches?",
-      answer: "Your site needs ongoing care to stay fast, secure, and up to date. Our monthly maintenance plans starting at $50/month cover updates, performance monitoring, security patches, and content changes — so you can focus on running your business while we keep your site running at peak performance.",
+      answer: "Your site needs ongoing care to stay fast, secure, and up to date. Our monthly maintenance plans starting at $100/month cover updates, performance monitoring, security patches, and content changes — so you can focus on running your business while we keep your site running at peak performance.",
     },
   ];
 

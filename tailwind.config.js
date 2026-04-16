@@ -14,7 +14,7 @@ export default {
                 dark: "var(--dark)",
             },
             fontFamily: {
-                heading: ["Inter", "sans-serif"],
+                heading: ["DM Sans", "sans-serif"],
                 drama: ["Playfair Display", "serif"],
                 data: ["JetBrains Mono", "monospace"],
             },
